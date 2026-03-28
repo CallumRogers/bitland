@@ -1,0 +1,1 @@
+sunshine /home/data/bitland/sunshine/config/sunshine.conf

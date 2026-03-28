@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<episodedetails>
+  <plot />
+  <lockdata>false</lockdata>
+  <dateadded>2026-03-28 13:35:45</dateadded>
+  <title>Ichigo vs Aizen English Dub [2160p] (60FPS)</title>
+  <year>2022</year>
+  <runtime>6</runtime>
+  <studio />
+  <art>
+    <poster>/media/anime/Ichigo vs Aizen English Dub [2160p] (60FPS) (1080p_60fps_AV1-128kbit_AAC)-thumb.jpg</poster>
+  </art>
+  <showtitle />
+  <episode>128</episode>
+  <aired>2022-01-01</aired>
+  <fileinfo>
+    <streamdetails>
+      <video>
+        <codec>av1</codec>
+        <micodec>av1</micodec>
+        <bitrate>748594</bitrate>
+        <width>1920</width>
+        <height>1080</height>
+        <aspect>16:9</aspect>
+        <aspectratio>16:9</aspectratio>
+        <framerate>60.003002</framerate>
+        <language>und</language>
+        <scantype>progressive</scantype>
+        <default>True</default>
+        <forced>False</forced>
+        <duration>5</duration>
+        <durationinseconds>333</durationinseconds>
+      </video>
+      <audio>
+        <codec>aac</codec>
+        <micodec>aac</micodec>
+        <bitrate>127999</bitrate>
+        <language>eng</language>
+        <scantype>progressive</scantype>
+        <channels>2</channels>
+        <samplingrate>44100</samplingrate>
+        <default>True</default>
+        <forced>False</forced>
+      </audio>
+    </streamdetails>
+  </fileinfo>
+</episodedetails>

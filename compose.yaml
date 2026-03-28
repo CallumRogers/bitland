@@ -1,0 +1,89 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin
+    container_name: jellyfin
+    # Optional - specify the uid and gid you would like Jellyfin to use instead of root
+    user: 1000:1000
+    ports:
+      - 8096:8096/tcp
+      - 7359:7359/udp
+    volumes:
+      - ./Jellyfin/config:/config
+      - ./Jellyfin/cache:/cache
+      - type: bind
+        source: ./Jellyfin/media
+        target: /media
+      - type: bind
+        source: ./Jellyfin/media2
+        target: /media2
+        read_only: true
+      # Optional - extra fonts to be used during transcoding with subtitle burn-in
+      - type: bind
+        source: ./Jellyfin/fonts
+        target: /usr/local/share/fonts/custom
+        read_only: true
+      - type: bind
+        source: ./Jellyfin/config.json
+        target: /jellyfin/jellyfin-web/config.json
+    restart: "unless-stopped"
+    # Optional - alternative address used for autodiscovery
+    environment:
+      - JELLYFIN_PublishedServerUrl=http://example.com
+    # Optional - may be necessary for docker healthcheck to pass if running in host network mode
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - jellyfin
+
+  nginx:
+    container_name: nginx
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - type: bind
+        source: ./nginx/nginx.conf
+        target: /etc/nginx/conf.d/default.conf
+      - type: bind
+        source: ./nginx/protected/.htpasswd
+        target: /basic_auth/.htpasswd
+    depends_on:
+      - jellyfin
+    networks:
+      - jellyfin
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # vpn:
+  #   image: qmcgaw/gluetun
+  #   container_name: gluetun
+  #   cap_add:
+  #     - NET_ADMIN
+  #   environment:
+  #     - VPN_SERVICE_PROVIDER=nordvpn
+  #     - VPN_TYPE=wireguard
+  #     - WG_PRIVATE_KEY=<your-private-key>
+  #     - WG_ADDRESS=<your-container-ip/32>
+  #     - WG_ENDPOINT=<nord-server-endpoint>
+  #     - WG_ALLOWED_IPS=0.0.0.0/0
+  #   volumes:
+  #     - ./gluetun:/gluetun
+  #   ports:
+  #     - 8080:8080 # torrent UI
+  #   restart: unless-stopped
+
+  # qbittorrent:
+  #   image: lscr.io/linuxserver/qbittorrent
+  #   container_name: qbittorrent
+  #   network_mode: "service:vpn" # 🔥 KEY LINE
+  #   depends_on:
+  #     - vpn
+  #   environment:
+  #     - WEBUI_PORT=8080
+  #   volumes:
+  #     - ./qbittorrent/config:/config
+  #     - /mnt/media/downloads:/downloads
+  #   restart: unless-stopped
+
+networks:
+  jellyfin:
